@@ -44,6 +44,7 @@ Issues: [#119][i119], [#121][i121]
 ### Adversary daemon retirement (PV)
 
 - Merged [chore(adversary): retire daemon #122][122] — superseded by CLI-per-tick in cardano-foundation/cardano-node-antithesis#110
+- Closed without merge [spec(037-cardano-adversary-thrash): Tier 1.2 spec #108][108] — superseded by daemon retirement
 
 ## Monday 4th
 
@@ -51,6 +52,7 @@ Issues: [#119][i119], [#121][i121]
 
 - Opened [#123][i123] — ship wasm32-wasi bundle of TxBuild DSL + cage-protocol helpers
 
+[108]: https://github.com/lambdasistemi/cardano-node-clients/pull/108
 [110]: https://github.com/lambdasistemi/cardano-node-clients/pull/110
 [113]: https://github.com/lambdasistemi/cardano-node-clients/pull/113
 [114]: https://github.com/lambdasistemi/cardano-node-clients/pull/114
