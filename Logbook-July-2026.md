@@ -16,7 +16,22 @@ Issues: [#182][i182], [#183][i183]
 
 - Merged [fix(n2c): recover LSQ callers from connection loss #185][185] — recover LSQ callers after a lost connection so a dropped node connection no longer strands in-flight callers (reopened connection-recovery follow-up to #184)
 
+> **Week of Monday 20th** — Bringing the E2E devnet up to mainnet's protocol reality. Thursday added a `withDevnetConfig` option that runs the devnet at protocol version 11 with the full production PlutusV3 cost model, driving a real on-chain governance transition — DRep registration, stake delegation, CC hot-key authorization, HardForkInitiation and ParameterChange — across epoch boundaries on a live devnet, while leaving the default PV10 `withDevnet` untouched. Getting there surfaced an upstream genesis defect where the stock committee arrangement made governance enactment permanently impossible, fixed alongside it.
+
+## Thursday 23rd
+
+### Devnet protocol version 11 and governance enactment (PV)
+
+Issues: [#187][i187], [#190][i190]
+
+- Merged [feat(devnet): support protocol version 11 and full PlutusV3 cost model #188][188] — closed [#187][i187]; adds a `withDevnetConfig` option bringing the devnet to protocol version 11 with the full production PlutusV3 cost model, driving a real on-chain governance transition (DRep registration, stake delegation, CC hot-key authorization, HardForkInitiation + ParameterChange proposals and votes) across epoch boundaries on a live devnet; default PV10 `withDevnet` is unchanged
+- Merged [fix(devnet): stock committee arrangement blocks all governance enactment #191][191] — closed [#190][i190]; stock genesis shipped `committeeMinSize: 7` with an empty committee, making `committeeAccepted` permanently unsatisfiable so no governance action could ever enact on a fresh `withDevnet` devnet
+
 [184]: https://github.com/lambdasistemi/cardano-node-clients/pull/184
 [185]: https://github.com/lambdasistemi/cardano-node-clients/pull/185
+[188]: https://github.com/lambdasistemi/cardano-node-clients/pull/188
+[191]: https://github.com/lambdasistemi/cardano-node-clients/pull/191
 [i182]: https://github.com/lambdasistemi/cardano-node-clients/issues/182
 [i183]: https://github.com/lambdasistemi/cardano-node-clients/issues/183
+[i187]: https://github.com/lambdasistemi/cardano-node-clients/issues/187
+[i190]: https://github.com/lambdasistemi/cardano-node-clients/issues/190
